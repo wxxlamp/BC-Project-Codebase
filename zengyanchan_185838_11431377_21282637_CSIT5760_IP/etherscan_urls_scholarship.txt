@@ -1,9 +1,0 @@
-=== Decentralized Scholarship Fund (Sepolia) ===
-
-ScholarshipToken:  https://sepolia.etherscan.io/address/0x3B0aF1c5A740644E3420279b5c1FC38e1832F070#code
-
---------------------------------------------
-Deployer: 0x8BBc657E787793307377b36495Aad282d508027c
-Network: Sepolia
-Generated at: 2025/11/27 14:24:07
---------------------------------------------
