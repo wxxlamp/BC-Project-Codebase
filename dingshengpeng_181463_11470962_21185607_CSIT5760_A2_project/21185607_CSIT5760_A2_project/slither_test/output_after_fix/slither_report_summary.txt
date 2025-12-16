@@ -1,0 +1,288 @@
+================================================================================
+SLITHER ANALYSIS RESULTS SUMMARY
+================================================================================
+
+OVERVIEW:
+  Analysis Status: SUCCESS
+  Total Detectors: 44
+  Total Contracts: 0
+  Total Issues: 44
+
+ISSUES BY SEVERITY:
+  High: 1
+  Medium: 10
+  Low: 6
+  Informational: 27
+
+COMPILER INFORMATION:
+  Version: Unknown
+  Optimized: No
+
+HIGH SEVERITY ISSUES (1):
+  1. incorrect-exp
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)
+
+     Confidence: Medium
+
+MEDIUM SEVERITY ISSUES (10):
+  1. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#265)
+
+     Confidence: Medium
+  2. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#261)
+
+     Confidence: Medium
+  3. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#264)
+
+     Confidence: Medium
+  4. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#266)
+
+     Confidence: Medium
+  5. divide-before-multiply
+     Description: Math.invMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#315-361) performs a multiplication on the result of a division:
+	- quotient = gcd / remainder (node_modules/@openzeppelin/contracts/utils/math/Math.sol#337)
+	- (gcd,remainder) = (remainder,gcd - remainder * quotient) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#339-346)
+
+     Confidence: Medium
+  6. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#262)
+
+     Confidence: Medium
+  7. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)
+
+     Confidence: Medium
+  8. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#263)
+
+     Confidence: Medium
+  9. divide-before-multiply
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- low = low / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#245)
+	- result = low * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#272)
+
+     Confidence: Medium
+  10. incorrect-equality
+     Description: CrowdfundingCore.projectActive(uint256) (contracts/crowdFundingCore.sol#33-37) uses a dangerous strict equality:
+	- require(bool,string)(projects[projectId].status == ProjectStatus.Active,project not active) (contracts/crowdFundingCore.sol#34)
+
+     Confidence: High
+
+LOW SEVERITY ISSUES (6):
+  1. timestamp
+     Description: CrowdfundingCore.withdrawWithApproval(uint256,uint96,bytes32,bytes[]) (contracts/crowdFundingCore.sol#205-260) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(project.amountRaised >= amount,Insufficient funds) (contracts/crowdFundingCore.sol#209)
+
+     Confidence: Medium
+  2. timestamp
+     Description: CrowdfundingGovernance.markProjectFailed(uint256) (contracts/crowdFundingGovernance.sol#38-64) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(project.status == ProjectStatus.Active,project not active) (contracts/crowdFundingGovernance.sol#40)
+	- require(bool,string)(block.timestamp > project.deadline,deadline not passed) (contracts/crowdFundingGovernance.sol#41)
+	- require(bool,string)(project.amountRaised < project.fundingGoal,funding goal reached) (contracts/crowdFundingGovernance.sol#43)
+
+     Confidence: Medium
+  3. timestamp
+     Description: CrowdfundingCore.donate(uint256) (contracts/crowdFundingCore.sol#142-166) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= projects[projectId].deadline,deadline passed) (contracts/crowdFundingCore.sol#146)
+
+     Confidence: Medium
+  4. timestamp
+     Description: CrowdfundingCore.directPayment(uint256,address,uint96) (contracts/crowdFundingCore.sol#262-293) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(project.amountRaised >= amount,insufficient funds) (contracts/crowdFundingCore.sol#270)
+
+     Confidence: Medium
+  5. timestamp
+     Description: CrowdfundingCore.anonymousDonate(uint256) (contracts/crowdFundingCore.sol#174-195) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(projects[projectId].allowAnonymous,anonymous donation not allowed) (contracts/crowdFundingCore.sol#178)
+	- require(bool,string)(block.timestamp <= projects[projectId].deadline,deadline passed) (contracts/crowdFundingCore.sol#180)
+
+     Confidence: Medium
+  6. timestamp
+     Description: CrowdfundingCore.finalizeProject(uint256) (contracts/crowdFundingCore.sol#107-133) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(project.status == ProjectStatus.Active,project not active) (contracts/crowdFundingCore.sol#110)
+	- require(bool,string)(project.amountRaised >= project.fundingGoal,goal not met) (contracts/crowdFundingCore.sol#112)
+	- require(bool,string)(block.timestamp >= project.deadline,deadline not passed) (contracts/crowdFundingCore.sol#113)
+
+     Confidence: Medium
+
+INFORMATIONAL SEVERITY ISSUES (27):
+  1. assembly
+     Description: SafeCast.toUint(bool) (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1158-1160)
+
+     Confidence: High
+  2. assembly
+     Description: Strings.escapeJSON(string) (node_modules/@openzeppelin/contracts/utils/Strings.sol#446-476) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#470-473)
+
+     Confidence: High
+  3. assembly
+     Description: Math.tryModExp(bytes,bytes,bytes) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#449-471) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#461-470)
+
+     Confidence: High
+  4. assembly
+     Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#227-234)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#240-249)
+
+     Confidence: High
+  5. assembly
+     Description: Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Panic.sol#51-55)
+
+     Confidence: High
+  6. assembly
+     Description: Strings.toChecksumHexString(address) (node_modules/@openzeppelin/contracts/utils/Strings.sol#111-129) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#116-118)
+
+     Confidence: High
+  7. assembly
+     Description: Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#45-63) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#50-52)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#55-57)
+
+     Confidence: High
+  8. assembly
+     Description: Math.mul512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#41-45)
+
+     Confidence: High
+  9. assembly
+     Description: MessageHashUtils.toEthSignedMessageHash(bytes32) (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#30-36) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#31-35)
+
+     Confidence: High
+  10. assembly
+     Description: Strings._unsafeReadBytesOffset(bytes,uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#484-489) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#486-488)
+
+     Confidence: High
+  11. assembly
+     Description: ECDSA.tryRecover(bytes32,bytes) (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#56-75) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#66-70)
+
+     Confidence: High
+  12. assembly
+     Description: Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#648-650)
+
+     Confidence: High
+  13. assembly
+     Description: Math.tryMul(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#76-80)
+
+     Confidence: High
+  14. assembly
+     Description: Math.tryMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#105-108)
+
+     Confidence: High
+  15. assembly
+     Description: Math.tryModExp(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#409-433) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#411-432)
+
+     Confidence: High
+  16. assembly
+     Description: Math.tryDiv(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#92-95)
+
+     Confidence: High
+  17. assembly
+     Description: MessageHashUtils.toTypedDataHash(bytes32,bytes32) (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#90-98) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#91-97)
+
+     Confidence: High
+  18. assembly
+     Description: MessageHashUtils.toDataWithIntendedValidatorHash(address,bytes32) (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#69-79) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#73-78)
+
+     Confidence: High
+  19. assembly
+     Description: Math.add512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#26-29)
+
+     Confidence: High
+  20. costly-loop
+     Description: CrowdfundingGovernance.removeApprover(address) (contracts/crowdFundingGovernance.sol#96-105) has costly operations inside a loop:
+	- approvers.pop() (contracts/crowdFundingGovernance.sol#100)
+
+     Confidence: Medium
+  21. dead-code
+     Description: ReentrancyGuard._reentrancyGuardEntered() (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#84-86) is never used and should be removed
+
+     Confidence: Medium
+  22. solc-version
+     Description: Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/crowdFundingCore.sol#2)
+	- ^0.8.20 (contracts/crowdFundingGovernance.sol#2)
+	- ^0.8.20 (contracts/crowdFundingMain.sol#2)
+	- ^0.8.20 (contracts/crowdFundingStorage.sol#2)
+	- ^0.8.20 (contracts/libraries/ApprovalVerifier.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+
+     Confidence: High
+  23. low-level-calls
+     Description: Low level call in CrowdfundingCore.finalizeProject(uint256) (contracts/crowdFundingCore.sol#107-133):
+	- (success,None) = address(project.creator).call{value: netAmount}() (contracts/crowdFundingCore.sol#124)
+	- (success,None) = address(treasury).call{value: fee}() (contracts/crowdFundingCore.sol#127)
+
+     Confidence: High
+  24. low-level-calls
+     Description: Low level call in CrowdfundingGovernance.markProjectFailed(uint256) (contracts/crowdFundingGovernance.sol#38-64):
+	- (success,None) = address(project.creator).call{value: netAmount}() (contracts/crowdFundingGovernance.sol#56)
+	- (success,None) = address(treasury).call{value: fee}() (contracts/crowdFundingGovernance.sol#60)
+
+     Confidence: High
+  25. low-level-calls
+     Description: Low level call in CrowdfundingCore.withdrawWithApproval(uint256,uint96,bytes32,bytes[]) (contracts/crowdFundingCore.sol#205-260):
+	- (success,None) = address(project.creator).call{value: netAmount}() (contracts/crowdFundingCore.sol#252)
+	- (success,None) = address(treasury).call{value: fee}() (contracts/crowdFundingCore.sol#255)
+
+     Confidence: High
+  26. low-level-calls
+     Description: Low level call in CrowdfundingCore.directPayment(uint256,address,uint96) (contracts/crowdFundingCore.sol#262-293):
+	- (success,None) = institution.call{value: netAmount}() (contracts/crowdFundingCore.sol#285)
+	- (success,None) = address(treasury).call{value: fee}() (contracts/crowdFundingCore.sol#288)
+
+     Confidence: High
+  27. too-many-digits
+     Description: Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses literals with too many digits:
+	- r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#649)
+
+     Confidence: Medium

@@ -1,0 +1,21 @@
+'forge clean' running (wd: /Users/iron/Downloads/21200017_CSIT5760_IP)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /Users/iron/Downloads/21200017_CSIT5760_IP)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 1
+Source lines of code (SLOC) in source files: 303
+Number of  assembly lines: 0
+Number of optimization issues: 1
+Number of informational issues: 0
+Number of low issues: 3
+Number of medium issues: 1
+Number of high issues: 0
+
+
++--------------------+-------------+------+------------+--------------+----------+
+| Name               | # functions | ERCS | ERC20 info | Complex code | Features |
++--------------------+-------------+------+------------+--------------+----------+
+| AcademicPeerReview | 16          |      |            | No           |          |
++--------------------+-------------+------+------------+--------------+----------+
+INFO:Slither:. analyzed (1 contracts)

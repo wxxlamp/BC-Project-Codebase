@@ -1,0 +1,12 @@
+{
+  "name": "Project Report NFT",
+  "description": "A verified project report converted into a certified NFT.",
+  "external_url": "https://pinata.cloud",
+  "document": "ipfs/bafybeieel7nhxa53b3bofghgdgumqa3xhf463c4zrstylasri6d5xie7xq",
+  "document_url": "https://ipfs.io/ipfs/bafybeieel7nhxa53b3bofghgdgumqa3xhf463c4zrstylasri6d5xie7xq",
+  "attributes": [
+    { "trait_type": "Author", "value": "0xabcdefabcdef" },
+    { "trait_type": "Category", "value": "Project Report" },
+    { "trait_type": "Verifier", "value": "0x777788889999" }
+  ]
+}

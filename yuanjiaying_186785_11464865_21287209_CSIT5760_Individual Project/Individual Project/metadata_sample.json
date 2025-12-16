@@ -1,0 +1,25 @@
+{
+  "name": "TechInfluencer #1",
+  "description": "Digital Creator Profile NFT representing influence and reputation",
+  "image": "https://ipfs.io/ipfs/QmExampleAvatar1",
+  "external_url": "https://yourapp.com/creator/1",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Technology"
+    },
+    {
+      "trait_type": "Initial Tier", 
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 0,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Social Platform",
+      "value": "YouTube"
+    }
+  ]
+}

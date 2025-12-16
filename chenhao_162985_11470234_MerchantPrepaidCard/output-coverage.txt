@@ -1,0 +1,80 @@
+
+Version
+=======
+> solidity-coverage: v0.8.16
+
+Instrumenting for coverage...
+=============================
+
+> MerchantPrepaidCard.sol
+
+Compilation:
+============
+
+[
+  {
+    version: '0.8.28',
+    settings: {
+      evmVersion: 'paris',
+      optimizer: [Object],
+      outputSelection: [Object]
+    }
+  }
+]
+Generating typings for: 7 artifacts in dir: typechain-types for target: ethers-v6
+Successfully generated 24 typings!
+Compiled 7 Solidity files successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.27.1
+> network:    hardhat
+
+[
+  {
+    version: '0.8.28',
+    settings: {
+      evmVersion: 'paris',
+      optimizer: [Object],
+      outputSelection: [Object],
+      metadata: [Object]
+    }
+  }
+]
+Compiled 7 Solidity files successfully (evm target: paris).
+
+
+  MerchantPrepaidCard
+    Deployment
+      ✔ Should set the right owner (100ms)
+      ✔ Should set the correct operating ratio
+    User Operations: Deposit & Spend
+      ✔ Should split deposit into Escrow and Operating pools correctly
+      ✔ Should allow spending and move funds from Escrow to Operating
+    Refund Logic (Waterfall)
+      ✔ Should refund from Escrow and Operating pools normally
+      ✔ Should use Merchant Stake if pools are empty (Waterfall Test) (82ms)
+    Governance Lending & Vote Locking
+      ✔ Should allow merchant to request loan and users to vote
+      ✔ Should lock user refunds after voting (55ms)
+    Repayment and Penalties
+      ✔ Should accumulate penalty and increase share price if repaid late (40ms)
+    Liquidation - Hard Default
+      ✔ Should allow anyone to trigger hard liquidation after grace period
+    Liquidation - Soft (Whistleblower)
+      ✔ Should execute soft liquidation and prioritize whistleblower refund (55ms)
+      ✔ Should confiscate bond if proposal fails (47ms)
+
+
+  12 passing (553ms)
+
+--------------------------|----------|----------|----------|----------|----------------|
+File                      |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+--------------------------|----------|----------|----------|----------|----------------|
+ contracts/               |       95 |    52.99 |      100 |    97.13 |                |
+  MerchantPrepaidCard.sol |       95 |    52.99 |      100 |    97.13 |... 336,442,443 |
+--------------------------|----------|----------|----------|----------|----------------|
+All files                 |       95 |    52.99 |      100 |    97.13 |                |
+--------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

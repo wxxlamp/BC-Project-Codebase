@@ -1,0 +1,12 @@
+{
+  "name": "Bachelor Thesis NFT",
+  "description": "Verified bachelor's thesis stored as a certified NFT.",
+  "external_url": "https://pinata.cloud",
+  "document": "ipfs/bafybeidk7wdsy6yzcievv4wbtjjo7oi624huf5id7s5oz3awx4cfcufz4u",
+  "document_url": "https://ipfs.io/ipfs/bafybeidk7wdsy6yzcievv4wbtjjo7oi624huf5id7s5oz3awx4cfcufz4u",
+  "attributes": [
+    { "trait_type": "Author", "value": "0x999999111111" },
+    { "trait_type": "Category", "value": "Thesis" },
+    { "trait_type": "Approval", "value": "Verified by Academic Committee" }
+  ]
+}

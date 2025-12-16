@@ -1,0 +1,151 @@
+No files changed, compilation skipped
+
+Ran 69 tests for test/AcademicPeerReview.t.sol:AcademicPeerReviewTest
+[PASS] test_AddReviewer_OnlyChairCanAdd() (gas: 38202)
+[PASS] test_AddReviewer_RevertsOnDuplicate() (gas: 160306)
+[PASS] test_AddReviewer_WithValidInputs() (gas: 162024)
+[PASS] test_AssignReviewer_ChangesStatusToUnderReview() (gas: 906368)
+[PASS] test_AssignReviewer_IncrementsAssignedPapersCount() (gas: 894092)
+[PASS] test_AssignReviewer_OnlyChairCanAssign() (gas: 642603)
+[PASS] test_AssignReviewer_RevertsForInactiveReviewer() (gas: 670580)
+[PASS] test_AssignReviewer_RevertsForNonExistentPaper() (gas: 403774)
+[PASS] test_AssignReviewer_RevertsForNonExistentReviewer() (gas: 646869)
+[PASS] test_AssignReviewer_TracksReviewerAssignment() (gas: 891648)
+[PASS] test_AssignReviewer_WithValidInputs() (gas: 887913)
+[PASS] test_Constructor_InitializesPaperCounterToZero() (gas: 7730)
+[PASS] test_Constructor_InitializesReviewCounterToZero() (gas: 7708)
+[PASS] test_Constructor_RegistersDeployerAsReviewer() (gas: 10209)
+[PASS] test_Constructor_SetsChairToDeployer() (gas: 10067)
+[PASS] test_Constructor_SetsDeployerReviewerInfo() (gas: 24748)
+[PASS] test_DeactivateReviewer_OnlyChairCanDeactivate() (gas: 159034)
+[PASS] test_DeactivateReviewer_RevertsForNonExistentReviewer() (gas: 38959)
+[PASS] test_DeactivateReviewer_Success() (gas: 165496)
+[PASS] test_EdgeCase_BoundaryPaperIdMax() (gas: 404139)
+[PASS] test_EdgeCase_BoundaryPaperIdZero() (gas: 37142)
+[PASS] test_EdgeCase_BoundaryReviewIdMax() (gas: 15659)
+[PASS] test_EdgeCase_BoundaryReviewIdZero() (gas: 13596)
+[PASS] test_EdgeCase_EmptyStringInputs() (gas: 207070)
+[PASS] test_EdgeCase_MaxUint256Values() (gas: 15223)
+[PASS] test_EdgeCase_MultipleReviewersOnSamePaper() (gas: 1344346)
+[PASS] test_EdgeCase_SameReviewerMultiplePapers() (gas: 1354546)
+[PASS] test_EdgeCase_VeryLongStrings() (gas: 490584)
+[PASS] test_EdgeCase_ZeroAddressNotAllowedAsReviewer() (gas: 112444)
+[PASS] test_GetMyAssignments_ReturnsReviewerAssignments() (gas: 1354556)
+[PASS] test_GetMyAssignments_RevertsForNonReviewer() (gas: 15396)
+[PASS] test_GetMyPapers_ReturnsAuthorPapers() (gas: 482188)
+[PASS] test_GetPaperDetails_RespectsDoubleBlindForUnauthorized() (gas: 272367)
+[PASS] test_GetPaperDetails_ShowsAuthorToAuthor() (gas: 270538)
+[PASS] test_GetPaperDetails_ShowsAuthorToChair() (gas: 274652)
+[PASS] test_GetPaperReviews_HandlesIncompleteReviews() (gas: 1270007)
+[PASS] test_GetPaperReviews_ReturnsCorrectData() (gas: 1417558)
+[PASS] test_GetReviewDetails_RespectsDoubleBlindForUnauthorized() (gas: 902977)
+[PASS] test_GetReviewDetails_ShowsReviewerToChair() (gas: 905314)
+[PASS] test_GetSystemStats_ReturnsAccurateCounts() (gas: 1800201)
+[PASS] test_MakeDecision_OnlyChairCanDecide() (gas: 1408126)
+[PASS] test_MakeDecision_RequiresAllReviewsCompleted() (gas: 1280058)
+[PASS] test_MakeDecision_RequiresPaperUnderReview() (gas: 644549)
+[PASS] test_MakeDecision_RevertsForNonExistentPaper() (gas: 37051)
+[PASS] test_MakeDecision_WithAcceptedStatus() (gas: 1451899)
+[PASS] test_MakeDecision_WithRejectedStatus() (gas: 1450117)
+[PASS] test_MakeDecision_WithRevisionNeededStatus() (gas: 1450096)
+[PASS] test_RevealAuthor_ExposesAuthorAddress() (gas: 1125366)
+[PASS] test_RevealAuthor_OnlyChairCanReveal() (gas: 1051904)
+[PASS] test_RevealAuthor_UpdatesFlag() (gas: 1123388)
+[PASS] test_RevealReviewer_ExposesReviewerAddress() (gas: 1085932)
+[PASS] test_RevealReviewer_OnlyChairCanReveal() (gas: 1051937)
+[PASS] test_RevealReviewer_UpdatesFlag() (gas: 1083910)
+[PASS] test_SubmitPaper_AuthorCanSeeOwnIdentity() (gas: 270581)
+[PASS] test_SubmitPaper_ChairCanSeeAuthorIdentity() (gas: 274706)
+[PASS] test_SubmitPaper_HidesAuthorIdentity() (gas: 272323)
+[PASS] test_SubmitPaper_IncrementsCounter() (gas: 493253)
+[PASS] test_SubmitPaper_InitialStatusIsSubmitted() (gas: 269890)
+[PASS] test_SubmitPaper_TracksAuthorPapers() (gas: 482247)
+[PASS] test_SubmitPaper_WithEmptyStrings() (gas: 211851)
+[PASS] test_SubmitPaper_WithValidInputs() (gas: 252272)
+[PASS] test_SubmitReview_AcceptsScoreOne() (gas: 1042869)
+[PASS] test_SubmitReview_AcceptsScoreTen() (gas: 1042778)
+[PASS] test_SubmitReview_ChangesStatusToCompleted() (gas: 1042949)
+[PASS] test_SubmitReview_OnlyAssignedReviewerCanSubmit() (gas: 910843)
+[PASS] test_SubmitReview_RevertsForScoreEleven() (gas: 913139)
+[PASS] test_SubmitReview_RevertsForScoreZero() (gas: 913107)
+[PASS] test_SubmitReview_RevertsOnResubmission() (gas: 1054947)
+[PASS] test_SubmitReview_WithValidInputs() (gas: 1045788)
+Suite result: ok. 69 passed; 0 failed; 0 skipped; finished in 86.38ms (14.93ms CPU time)
+
+Ran 22 tests for test/AcademicPeerReview.property.t.sol:AcademicPeerReviewPropertyTest
+[PASS] testProperty_AllDecisionTypesRequireCompletion(uint8) (runs: 256, μ: 555023, ~: 555063)
+[PASS] testProperty_AssignmentChangesStatusToUnderReview(string,string,string) (runs: 256, μ: 607709, ~: 592168)
+[PASS] testProperty_AuthorCanSeeOwnIdentity(string,string,string) (runs: 256, μ: 337998, ~: 323180)
+[PASS] testProperty_AuthorHiddenFromUnauthorized(address) (runs: 256, μ: 273318, ~: 273318)
+[PASS] testProperty_AuthorVisibleAfterRevelation(address) (runs: 256, μ: 344789, ~: 344789)
+[PASS] testProperty_CannotDecideOnSubmittedPaper(string,string,string) (runs: 256, μ: 344901, ~: 324512)
+[PASS] testProperty_ChairCanSeeAuthor(string,string,string) (runs: 256, μ: 344110, ~: 325314)
+[PASS] testProperty_ChairCanSeeReviewer(string,string,string) (runs: 256, μ: 609010, ~: 587261)
+[PASS] testProperty_DecisionChangesToFinalStatus(uint8) (runs: 256, μ: 724933, ~: 724974)
+[PASS] testProperty_DecisionFailsWithIncompleteReviews() (gas: 917392)
+[PASS] testProperty_DecisionSucceedsWithAllReviewsComplete(uint8) (runs: 256, μ: 1043997, ~: 1087919)
+[PASS] testProperty_OnlyChairCanAddReviewer(address) (runs: 256, μ: 37931, ~: 37931)
+[PASS] testProperty_OnlyChairCanAssignReviewer(address) (runs: 256, μ: 282129, ~: 282129)
+[PASS] testProperty_OnlyChairCanMakeDecision(address) (runs: 256, μ: 691754, ~: 691754)
+[PASS] testProperty_OnlyChairCanRevealAuthor(address) (runs: 256, μ: 273833, ~: 273833)
+[PASS] testProperty_OnlyChairCanRevealReviewer(address) (runs: 256, μ: 543789, ~: 543789)
+[PASS] testProperty_PapersStartAsSubmitted(string,string,string) (runs: 256, μ: 339497, ~: 320367)
+[PASS] testProperty_ReviewerHiddenFromUnauthorized(address) (runs: 256, μ: 536873, ~: 536873)
+[PASS] testProperty_ScoreZeroRejected() (gas: 548390)
+[PASS] testProperty_ScoresAbove10Rejected(uint8) (runs: 256, μ: 549038, ~: 549038)
+[PASS] testProperty_SingleReviewerSufficient(uint8) (runs: 256, μ: 725210, ~: 725210)
+[PASS] testProperty_ValidScoresAccepted(uint8) (runs: 256, μ: 678726, ~: 678726)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 104.17ms (1.13s CPU time)
+
+╭--------------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| src/AcademicPeerReview.sol:AcademicPeerReview Contract |                 |        |        |        |         |
++===============================================================================================================+
+| Deployment Cost                                        | Deployment Size |        |        |        |         |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| 2282874                                                | 10328           |        |        |        |         |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                        |                 |        |        |        |         |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                          | Min             | Avg    | Median | Max    | # Calls |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| addReviewer                                            | 24906           | 63645  | 24906  | 118683 | 440     |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| assignReviewer                                         | 24307           | 243980 | 266777 | 266777 | 3349    |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| chair                                                  | 2469            | 2469   | 2469   | 2469   | 1       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| deactivateReviewer                                     | 24070           | 25794  | 26335  | 26436  | 4       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getMyAssignments                                       | 2539            | 6406   | 7220   | 9459   | 3       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getMyPapers                                            | 7288            | 7288   | 7288   | 7288   | 2       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getPaperDetails                                        | 19273           | 23121  | 21717  | 34976  | 2320    |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getPaperReviews                                        | 26613           | 29226  | 29465  | 31602  | 3       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getReviewDetails                                       | 506             | 17208  | 16691  | 18630  | 778     |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| getSystemStats                                         | 17120           | 17120  | 17120  | 17120  | 1       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| isReviewer                                             | 2659            | 2659   | 2659   | 2659   | 3       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| makeDecision                                           | 24050           | 35290  | 39915  | 49575  | 1545    |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| paperCounter                                           | 2374            | 2374   | 2374   | 2374   | 4       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| revealAuthor                                           | 23741           | 47705  | 71578  | 71578  | 515     |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| revealReviewer                                         | 23762           | 23867  | 23762  | 37401  | 259     |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| reviewCounter                                          | 2373            | 2373   | 2373   | 2373   | 3       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| reviewerInfo                                           | 10052           | 10052  | 10052  | 10052  | 5       |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| submitPaper                                            | 173568          | 254764 | 234782 | 437905 | 4922    |
+|--------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| submitReview                                           | 26046           | 123964 | 140278 | 140278 | 1791    |
+╰--------------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+
+Ran 2 test suites in 373.70ms (190.55ms CPU time): 91 tests passed, 0 failed, 0 skipped (91 total tests)

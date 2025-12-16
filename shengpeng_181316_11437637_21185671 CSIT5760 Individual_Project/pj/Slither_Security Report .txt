@@ -1,0 +1,32 @@
+'forge clean' running (wd: /root/project)
+'forge config --json' running
+Warning: Found unknown config section in foundry.toml: [coverage]
+This notation for profiles has been deprecated and may result in the profile not being registered in future versions.
+Please use [profile.coverage] instead or run `forge config --fix`.
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /root/project)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 3
+Number of contracts in dependencies: 10
+Source lines of code (SLOC) in source files: 173
+Source lines of code (SLOC) in dependencies: 327
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 15
+Number of low issues: 6
+Number of medium issues: 1
+Number of high issues: 0
+
+ERCs: ERC20
+
++----------------------+-------------+-------+--------------------+--------------+--------------------+
+| Name                 | # functions | ERCS  | ERC20 info         | Complex code | Features           |
++----------------------+-------------+-------+--------------------+--------------+--------------------+
+| CRPToken             | 38          | ERC20 | ∞ Minting          | No           |                    |
+|                      |             |       | Approve Race Cond. |              |                    |
+|                      |             |       |                    |              |                    |
+| CrowdfundingPlatform | 30          |       |                    | No           | Receive ETH        |
+|                      |             |       |                    |              | Send ETH           |
+|                      |             |       |                    |              | Tokens interaction |
++----------------------+-------------+-------+--------------------+--------------+--------------------+
+INFO:Slither:. analyzed (13 contracts)

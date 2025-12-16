@@ -1,0 +1,33 @@
+{
+  "name": "Academic Work NFT #1",
+  "description": "A blockchain-verified academic work submitted by the author and approved by a certified verifier.",
+  "external_url": "https://pinata.cloud",
+  "document": "ipfs/QmExampleImageHash",
+  "document_url": "https://ipfs.io/ipfs/QmExampleImageHash",
+  "attributes": [
+    {
+      "trait_type": "Author",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "trait_type": "Content Hash",
+      "value": "0x0f45b3...abc123"
+    },
+    {
+      "trait_type": "Submission Time",
+      "value": "2025-01-01 12:00:00 UTC"
+    },
+    {
+      "trait_type": "Verifier",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "trait_type": "Approved",
+      "value": "Yes"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Research Paper"
+    }
+  ]
+}

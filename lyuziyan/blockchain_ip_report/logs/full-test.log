@@ -1,0 +1,90 @@
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+Compiling 24 files with Solc 0.8.30
+Solc 0.8.30 finished in 908.95ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EduToken.t.sol:21:5:
+   |
+21 |     function testInitialSetup() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EduToken.t.sol:97:5:
+   |
+97 |     function testCertificateRewardConstant() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 1 test for test/Integration.t.sol:IntegrationTest
+[PASS] testBasicIntegration() (gas: 170667)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.06ms (1.39ms CPU time)
+
+Ran 3 tests for test/CertificateOracle.t.sol:CertificateOracleTest
+[PASS] testInitialSetup() (gas: 19321)
+[PASS] testSetCertificateContract() (gas: 13525)
+[PASS] testSetCertificateContractUnauthorized() (gas: 47061)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.55ms (877.20µs CPU time)
+
+Ran 11 tests for test/UseEduToken.t.sol:TokenUsageDemoTest
+[PASS] testApplyScholarship() (gas: 94853)
+[PASS] testApplyScholarshipInsufficientTokens() (gas: 20086)
+[PASS] testApplyScholarshipTwice() (gas: 99528)
+[PASS] testApplyScholarshipWithoutApproval() (gas: 63834)
+[PASS] testCombinedUsage() (gas: 166729)
+[PASS] testGetStudentCoursesEmpty() (gas: 9304)
+[PASS] testInitialSetup() (gas: 6881)
+[PASS] testPurchaseCourse() (gas: 117637)
+[PASS] testPurchaseCourseEmptyName() (gas: 44612)
+[PASS] testPurchaseCourseInsufficientTokens() (gas: 18827)
+[PASS] testPurchaseMultipleCourses() (gas: 221551)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 4.06ms (8.11ms CPU time)
+
+Ran 11 tests for test/EduToken.t.sol:EduTokenTest
+[PASS] testApproveAndTransferFrom() (gas: 162783)
+[PASS] testBurnInsufficientBalance() (gas: 14981)
+[PASS] testBurnTokens() (gas: 113310)
+[PASS] testCertificateRewardConstant() (gas: 5793)
+[PASS] testGrantMinterRole() (gas: 46597)
+[PASS] testGrantMinterRoleUnauthorized() (gas: 51407)
+[PASS] testInitialSetup() (gas: 27368)
+[PASS] testMintTokens() (gas: 104839)
+[PASS] testMintUnauthorized() (gas: 50665)
+[PASS] testRevokeMinterRole() (gas: 40459)
+[PASS] testTransferTokens() (gas: 129409)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 3.87ms (14.22ms CPU time)
+
+Ran 30 tests for test/AcademicCertificate.t.sol:AcademicCertificateTest
+[PASS] testAccessControlForDifferentRoles() (gas: 26959)
+[PASS] testAdminRole() (gas: 12125)
+[PASS] testGetStudentCertificatesEmpty() (gas: 11547)
+[PASS] testGetStudentCertificatesForMultipleStudents() (gas: 18317)
+[PASS] testGetTotalCertificates() (gas: 8062)
+[PASS] testInitialSetup() (gas: 7963)
+[PASS] testIsCertificateValidInvalid() (gas: 8689)
+[PASS] testIsCertificateValidZeroId() (gas: 8624)
+[PASS] testIssueCertificateEmptyDegree() (gas: 18919)
+[PASS] testIssueCertificateEmptyMajor() (gas: 18943)
+[PASS] testIssueCertificateInvalidStudent() (gas: 16825)
+[PASS] testIssueCertificateUnauthorized() (gas: 51697)
+[PASS] testIssuerRegisteredEvent() (gas: 67031)
+[PASS] testIssuerRemovedEvent() (gas: 22298)
+[PASS] testMultipleOracleChanges() (gas: 77666)
+[PASS] testRegisterAndRemoveMultipleIssuers() (gas: 140650)
+[PASS] testRegisterIssuer() (gas: 67032)
+[PASS] testRegisterIssuerUnauthorized() (gas: 50134)
+[PASS] testRegisterIssuerZeroAddress() (gas: 15332)
+[PASS] testRegisterMultipleIssuers() (gas: 118700)
+[PASS] testRegisterSameIssuerTwice() (gas: 67826)
+[PASS] testRemoveIssuer() (gas: 62693)
+[PASS] testRemoveIssuerUnauthorized() (gas: 51421)
+[PASS] testRemoveNonExistentIssuer() (gas: 16451)
+[PASS] testRevokeAdminRole() (gas: 36933)
+[PASS] testRevokeCertificateUnauthorized() (gas: 13987)
+[PASS] testSetOracle() (gas: 44606)
+[PASS] testSetOracleUnauthorized() (gas: 49330)
+[PASS] testSetOracleZeroAddress() (gas: 14556)
+[PASS] testVerifyCertificateUnauthorized() (gas: 49268)
+Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 3.77ms (10.83ms CPU time)
+
+Ran 5 test suites in 26.01ms (16.31ms CPU time): 56 tests passed, 0 failed, 0 skipped (56 total tests)

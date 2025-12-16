@@ -1,0 +1,13 @@
+**Interaction Flows**  
+- Publish torrent: call `TorrentManagementSystem.publishTorrent`, anyone can submit metadata; creates entry, boosts publisher reputation by 5, emits `TorrentPublished`.  
+- Join as leecher: after a torrent exists, call `joinAsLeecher`; requires caller not already leecher/seeder; records timestamp, emits `JoinedAsLeecher`.  
+- Become seeder: leecher calls `becomeSeeder`; must already be leecher and not seeding; flips session to active, moves user to seeder set, adds +2 reputation, emits `BecameSeeder`.  
+- Stop seeding (self-service): active seeder calls `stopSeeding`; computes elapsed time, rounds with `ERROR_WINDOW`, mints reward if >= 1 day chunk, removes session, increases reputation by units, emits `StoppedSeeding`.  
+- Funding rewards: owner-approved account calls `fundRewards`; transfers reward token from caller to contract, emits `RewardFunded`.  
+- Adjust reward rate: only owner calls `setRewardRate`; updates per-second rate.  
+- Oracle handoff: owner sets oracle address via `setOracle`; emits `OracleUpdated`.  
+- Oracle settlement flow:  
+  - Seeder obtains signature: `SeederOracle.hashProof` → off-chain signer signs typed data, seeder collects `(r,s,v)`.  
+  - Seeder submits proof: `submitSeedingProof` checks nonce, window, digest reuse, signer authorization, then delegates to `TorrentManagementSystem.settleSeedingWithProof`.  
+  - Settlement: contract confirms session, validates window and nonce ordering, calculates rewards, transfers tokens, updates last nonce, clears session, emits `StoppedSeeding` + `SeederProofSettled`.  
+- Signer/nonce management: owner authorizes signers via `SeederOracle.setAuthorizedSigner`; seeder can query `nextNonce`, `consumedDigest`, and `getProofRecord` for audit.

@@ -1,0 +1,155 @@
+cd packages/network && slither ./contracts/Sensor.sol --solc-remaps "@openzeppelin=node_modules/@openzeppelin" --exclude-dependencies --exclude-low --solc-args "--allow-paths .,/home/gw_mc/HKUST/csit/5760/csit-5760-project/packages/network/contracts,node_modules/@openzeppelin/contracts/access,node_modules/@openzeppelin/contracts/utils/cryptography,node_modules/@openzeppelin/contracts/utils,node_modules/@openzeppelin/contracts/interfaces"
+'solc --version' running
+'solc @openzeppelin=node_modules/@openzeppelin ./contracts/Sensor.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/gw_mc/HKUST/csit/5760/csit-5760-project/packages/network/contracts,node_modules/@openzeppelin/contracts/access,node_modules/@openzeppelin/contracts/utils/cryptography,node_modules/@openzeppelin/contracts/utils,node_modules/@openzeppelin/contracts/interfaces' running
+Compilation warnings/errors on ./contracts/Sensor.sol:
+Warning: Contract code size is 26873 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/Network.sol:17:1:
+   |
+17 | contract Network is AccessControl {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+INFO:Detectors:
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+         - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#116)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation
+INFO:Detectors:
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#116)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#120)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#121)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#122)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#124)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+        - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#125)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+        - prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#104)
+        - result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#131)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+INFO:Detectors:
+ShortStrings.toString(ShortString) (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#63-73) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#68-71)
+StorageSlot.getAddressSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#62-67) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#64-66)
+StorageSlot.getBooleanSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#72-77) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#74-76)
+StorageSlot.getBytes32Slot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#82-87) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#84-86)
+StorageSlot.getUint256Slot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#92-97) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#94-96)
+StorageSlot.getStringSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#102-107) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#104-106)
+StorageSlot.getStringSlot(string) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#112-117) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#114-116)
+StorageSlot.getBytesSlot(bytes32) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#122-127) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#124-126)
+StorageSlot.getBytesSlot(bytes) (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#132-137) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#134-136)
+Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#19-39) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#25-27)
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#31-33)
+ECDSA.tryRecover(bytes32,bytes) (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#55-72) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#63-67)
+ECDSA.toEthSignedMessageHash(bytes32) (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#165-174) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#169-173)
+ECDSA.toTypedDataHash(bytes32,bytes32) (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#197-206) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#199-205)
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) uses assembly
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#62-66)
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#85-92)
+        - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#99-108)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+3 different versions of Solidity are used:
+        - Version constraint ^0.8.28 is used by:
+                -^0.8.28 (contracts/Network.sol#2)
+                -^0.8.28 (contracts/Sensor.sol#2)
+        - Version constraint ^0.8.0 is used by:
+                -^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#5)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+                -^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+        - Version constraint ^0.8.8 is used by:
+                -^0.8.8 (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#4)
+                -^0.8.8 (node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+AccessControl._setRoleAdmin(bytes32,bytes32) (node_modules/@openzeppelin/contracts/access/AccessControl.sol#215-219) is never used and should be removed
+AccessControl._setupRole(bytes32,address) (node_modules/@openzeppelin/contracts/access/AccessControl.sol#206-208) is never used and should be removed
+Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+INFO:Detectors:
+Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess
+        - AbiReencodingHeadOverflowWithStaticArrayCleanup
+        - DirtyBytesArrayToStorage
+        - DataLocationChangeInInternalOverride
+        - NestedCalldataArrayAbiReencodingSizeValidation
+        - SignedImmutables
+        - ABIDecodeTwoDimensionalArrayMemory
+        - KeccakCaching.
+It is used by:
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/interfaces/IERC5267.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/StorageSlot.sol#5)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/cryptography/ECDSA.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+        - ^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+Version constraint ^0.8.8 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess
+        - AbiReencodingHeadOverflowWithStaticArrayCleanup
+        - DirtyBytesArrayToStorage
+        - DataLocationChangeInInternalOverride
+        - NestedCalldataArrayAbiReencodingSizeValidation
+        - UserDefinedValueTypesBug
+        - SignedImmutables.
+It is used by:
+        - ^0.8.8 (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#4)
+        - ^0.8.8 (node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+ShortStrings.slitherConstructorConstantVariables() (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#40-122) uses literals with too many digits:
+        - _FALLBACK_SENTINEL = 0x00000000000000000000000000000000000000000000000000000000000000FF (node_modules/@openzeppelin/contracts/utils/ShortStrings.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+INFO:Detectors:
+EIP712._nameFallback (node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol#52) should be constant 
+EIP712._versionFallback (node_modules/@openzeppelin/contracts/utils/cryptography/EIP712.sol#53) should be constant 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+INFO:Detectors:
+Network.id (contracts/Network.sol#19) should be immutable 
+Network.owner (contracts/Network.sol#18) should be immutable 
+Sensor.deviceAddress (contracts/Sensor.sol#20) should be immutable 
+Sensor.id (contracts/Sensor.sol#22) should be immutable 
+Sensor.networkAddress (contracts/Sensor.sol#21) should be immutable 
+Sensor.owner (contracts/Sensor.sol#19) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:./contracts/Sensor.sol analyzed (15 contracts with 83 detectors), 39 result(s) found

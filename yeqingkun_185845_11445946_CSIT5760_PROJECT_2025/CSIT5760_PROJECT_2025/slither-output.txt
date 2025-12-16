@@ -1,0 +1,217 @@
+================================================================================
+SLITHER SECURITY ANALYSIS REPORT
+================================================================================
+
+Success: True
+Error: None
+
+Total Detectors Found: 14
+
+================================================================================
+DETECTOR RESULTS
+================================================================================
+
+[1] incorrect-exp
+    Impact: High
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#116)
+
+    Affected Elements: 2
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[2] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#120)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[3] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#104)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#131)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[4] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#122)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[5] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#125)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[6] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#124)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[7] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[8] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#121)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[9] divide-before-multiply
+    Impact: Medium
+    Confidence: Medium
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#101)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#116)
+
+    Affected Elements: 3
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node: inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[10] assembly
+    Impact: Informational
+    Confidence: High
+    Description: Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#55-134) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#62-66)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#85-92)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#99-108)
+
+    Affected Elements: 4
+      - function: mulDiv (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node:  (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+      - node:  (node_modules/@openzeppelin/contracts/utils/math/Math.sol)
+
+[11] assembly
+    Impact: Informational
+    Confidence: High
+    Description: Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#19-39) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#25-27)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#31-33)
+
+    Affected Elements: 3
+      - function: toString (node_modules/@openzeppelin/contracts/utils/Strings.sol)
+      - node:  (node_modules/@openzeppelin/contracts/utils/Strings.sol)
+      - node:  (node_modules/@openzeppelin/contracts/utils/Strings.sol)
+
+[12] pragma
+    Impact: Informational
+    Confidence: High
+    Description: 2 different versions of Solidity are used:
+	- Version constraint ^0.8.0 is used by:
+		-^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (contracts/CrossBorderLogistics.sol#2)
+
+    Affected Elements: 13
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol)
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol)
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol)
+
+[13] solc-version
+    Impact: Informational
+    Confidence: High
+    Description: Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/CrossBorderLogistics.sol#2)
+
+    Affected Elements: 1
+      - pragma: ^0.8.20 (contracts/CrossBorderLogistics.sol)
+
+[14] solc-version
+    Impact: Informational
+    Confidence: High
+    Description: Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.0 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+
+    Affected Elements: 12
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/access/AccessControl.sol)
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol)
+      - pragma: ^0.8.0 (node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol)
+
+================================================================================
+END OF REPORT
+================================================================================

@@ -1,0 +1,48 @@
+'solc --version' running
+'solc SupplyChainIncentive.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/Users/songyexuan/Desktop/individual project' running
+INFO:Detectors:
+Reentrancy in SupplyChainIncentive.distributeReward(address,uint256) (SupplyChainIncentive.sol#240-253):
+	External calls:
+	- success = rewardToken.transfer(participant,amount) (SupplyChainIncentive.sol#248)
+	State variables written after the call(s):
+	- totalRewardsDistributed += amount (SupplyChainIncentive.sol#251)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Reentrancy in SupplyChainIncentive.distributeReward(address,uint256) (SupplyChainIncentive.sol#240-253):
+	External calls:
+	- success = rewardToken.transfer(participant,amount) (SupplyChainIncentive.sol#248)
+	Event emitted after the call(s):
+	- RewardDistributed(participant,amount,block.timestamp) (SupplyChainIncentive.sol#252)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.0 is used by:
+		-^0.8.0 (@openzeppelin/contracts/token/ERC20/IERC20.sol#2)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (SupplyChainIncentive.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching.
+It is used by:
+	- ^0.8.0 (@openzeppelin/contracts/token/ERC20/IERC20.sol#2)
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (SupplyChainIncentive.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+SupplyChainIncentive.admin (SupplyChainIncentive.sol#37) should be immutable 
+SupplyChainIncentive.rewardToken (SupplyChainIncentive.sol#38) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:SupplyChainIncentive.sol analyzed (2 contracts with 100 detectors), 7 result(s) found

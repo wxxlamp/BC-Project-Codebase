@@ -1,0 +1,80 @@
+sequenceDiagram
+    participant Admin as Admin/Owner
+    participant Contract as RoyaltyDistribution<br/>Smart Contract
+    participant Publisher as Publisher
+    participant PrintHouse as Printing House
+    participant Blockchain as Sepolia Testnet
+    
+    Note over Admin,Blockchain: Phase 1: System Setup
+    Admin->>Contract: Deploy Contract
+    Contract->>Blockchain: Deploy to 0xdE44...d018
+    Blockchain-->>Admin: Deployment Confirmed
+    
+    Admin->>Contract: registerPublisher(publisherAddr)
+    Contract->>Contract: Check: msg.sender == owner
+    Contract->>Blockchain: Emit PublisherRegistered
+    Blockchain-->>Admin: Publisher Registered ✓
+    
+    Admin->>Contract: registerPrintingHouse(printHouseAddr)
+    Contract->>Contract: Check: msg.sender == owner
+    Contract->>Blockchain: Emit PrintingHouseRegistered
+    Blockchain-->>Admin: Printing House Registered ✓
+    
+    Note over Publisher,Blockchain: Phase 2: Book Licensing
+    Publisher->>Contract: licenseBook(printHouse, title, price, royalty%)
+    Contract->>Contract: Validate: Publisher registered
+    Contract->>Contract: Validate: Printing House registered
+    Contract->>Contract: Validate: price > 0, 1 ≤ royalty% ≤ 100
+    Contract->>Contract: Create Book Record (bookId++)
+    Contract->>Blockchain: Store Book Data
+    Contract->>Blockchain: Emit BookLicensed
+    Blockchain-->>Publisher: Book Licensed (bookId: 1) ✓
+    
+    Note over PrintHouse,Blockchain: Phase 3: Print Recording & Royalty Payment
+    PrintHouse->>Contract: recordPrint(bookId) + 0.01 ETH
+    Contract->>Contract: Check: Printing House authorized
+    Contract->>Contract: Check: License active
+    Contract->>Contract: Check: msg.value == pricePerCopy
+    Contract->>Contract: Calculate: royalty = price × royalty% / 100
+    Contract->>Contract: Update: publisherRoyalties[publisher] += royalty
+    Contract->>Contract: Update: book.totalPrints++
+    Contract->>Contract: Create: Print Record (printId++)
+    Contract->>Blockchain: Store Print Record
+    Contract->>Blockchain: Emit PrintRecorded
+    Blockchain-->>PrintHouse: Print Recorded (printId: 1) ✓
+    
+    Note over PrintHouse,Blockchain: Phase 4: Multiple Prints (Accumulation)
+    loop For each print
+        PrintHouse->>Contract: recordPrint(bookId) + 0.01 ETH
+        Contract->>Contract: Calculate & Accumulate Royalty
+        Contract->>Blockchain: Emit PrintRecorded
+    end
+    
+    Note over Publisher,Blockchain: Phase 5: Royalty Withdrawal
+    Publisher->>Contract: getPublisherRoyalties(publisherAddr)
+    Contract-->>Publisher: (availableRoyalties: 0.005 ETH, totalBooks: 1)
+    
+    Publisher->>Contract: withdrawRoyalties()
+    Contract->>Contract: Check: Publisher registered
+    Contract->>Contract: Check: Royalty balance > 0
+    Contract->>Contract: amount = publisherRoyalties[publisher]
+    Contract->>Contract: publisherRoyalties[publisher] = 0
+    Contract->>Contract: ReentrancyGuard: LOCKED
+    Contract->>Publisher: Transfer 0.005 ETH
+    Publisher-->>Contract: Transfer Success
+    Contract->>Contract: ReentrancyGuard: UNLOCKED
+    Contract->>Blockchain: Emit RoyaltyWithdrawn
+    Blockchain-->>Publisher: Withdrawal Complete ✓
+    
+    Note over Publisher,Blockchain: Phase 6: License Management (Optional)
+    Publisher->>Contract: revokeLicense(bookId)
+    Contract->>Contract: Check: msg.sender == book.publisher
+    Contract->>Contract: Check: License active
+    Contract->>Contract: book.isActive = false
+    Contract->>Blockchain: Emit LicenseRevoked
+    Blockchain-->>Publisher: License Revoked ✓
+    
+    Note over PrintHouse,Blockchain: Attempt to print after revocation
+    PrintHouse->>Contract: recordPrint(bookId) + 0.01 ETH
+    Contract->>Contract: Check: License active
+    Contract-->>PrintHouse: ❌ Revert: "Book license is not active"

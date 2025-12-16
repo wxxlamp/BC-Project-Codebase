@@ -1,0 +1,12 @@
+{
+  "name": "Course Assignment NFT",
+  "description": "A course assignment submitted and verified by the teaching team.",
+  "external_url": "https://pinata.cloud",
+  "document": "ipfs/bafkreicof4tvgnzsum5aydek52zx72d4rwsmjbtdy6xwqogqw7qs62wvsu",
+  "document_url": "https://ipfs.io/ipfs/bafkreicof4tvgnzsum5aydek52zx72d4rwsmjbtdy6xwqogqw7qs62wvsu",
+  "attributes": [
+    { "trait_type": "Author", "value": "0x111122223333" },
+    { "trait_type": "Catrgory", "value": "Coursework" },
+    { "trait_type": "Approved", "value": "Yes" }
+  ]
+}
