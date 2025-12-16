@@ -1,9 +1,0 @@
-'npx hardhat clean' running (wd: C:\csit5760-hardhat)
-'npx hardhat clean --global' running (wd: C:\csit5760-hardhat)
-Problem executing hardhat: WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
-
-'npx hardhat compile --force' running (wd: C:\csit5760-hardhat)
-INFO:Detectors:
-StudyChain.admin (contracts/StudyChain.sol#39) should be immutable 
-Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
-INFO:Slither:. analyzed (1 contracts with 80 detectors), 1 result(s) found
